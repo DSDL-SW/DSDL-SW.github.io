@@ -19,7 +19,7 @@ let activeFilter = 'all';
 function applyFilter(announce = false) {
   if (!pubs) return;
   const entries = [...pubs.querySelectorAll('article')];
-  entries.forEach(p => p.hidden = activeFilter !== 'all' && p.dataset.field !== activeFilter);
+  entries.forEach(p => p.hidden = activeFilter === 'all' ? p.dataset.field === 'kci' : p.dataset.field !== activeFilter);
   const n=entries.filter(p => !p.hidden).length;
   document.querySelector('#filter-status').textContent = `${n} ${n === 1 ? 'publication' : 'publications'}`;
   if (announce) pubs.scrollTop=0;
@@ -66,14 +66,16 @@ function applyWebsiteContent(csv) {
   const [headers, ...rows] = parseCsv(csv.replace(/^\uFEFF/, ''));
   const expected = ['Section','Key','Text','Detail','URL','Year','Category'];
   if (!headers || expected.some((h,i)=>h!==headers[i]) || rows.length < 1) return;
-  const tags = { health:'Healthcare', env:'Environment', etc:'ETC' };
+  const tags = { health:'Healthcare', env:'Environment', etc:'ETC', kci:'KCI' };
   const usePublicationCatalog = rows.some(r => r[0] === 'Settings' && r[1] === 'publications_v2' && r[2] === 'yes');
+  const useKciCatalog = rows.some(r => r[0] === 'Settings' && r[1] === 'publications_kci_v1' && r[2] === 'yes');
+  const patentList = document.querySelector('#patent-list');
   const copies = new Map();
   document.querySelectorAll('[data-copy]').forEach(n => {
     const nodes = copies.get(n.dataset.copy) || [];
     copies.set(n.dataset.copy, [...nodes, n]);
   });
-  const publications=[], news=[], students=[];
+  const publications=[], patents=[], news=[], students=[];
   const studentRoster = document.querySelector('#student-roster');
   const studentKeys = new Set();
   let studentRowsExist = false;
@@ -81,7 +83,7 @@ function applyWebsiteContent(csv) {
   const emailNodes = [...document.querySelectorAll('[data-email], [data-email-ref]')];
   for (const row of rows.slice(0,500)) {
     const [section,key,text,detail,rawUrl,year,rawCategory,rawGroup] = Array.from({length:8},(_,i)=>(row[i]||'').trim());
-    const category = rawCategory === 'public' ? 'health' : rawCategory.toLowerCase();
+    const category = rawGroup.toLowerCase() === 'kci' ? 'kci' : rawCategory === 'public' ? 'health' : rawCategory.toLowerCase();
     if (section === 'Students') {
       studentRowsExist = true;
       if (studentRoster && text && key && !studentKeys.has(key)) {
@@ -112,6 +114,20 @@ function applyWebsiteContent(csv) {
       const item=element('article'); item.dataset.field=category; item.dataset.year=year;
       item.append(element('span',year,'year'),label,element('span',tags[category],'tag'));
       publications.push(item);
+    } else if (patentList && section === 'Patents' && /^\d{4}$/.test(year)) {
+      const name = element(url ? 'a' : 'span', text);
+      if (url) name.href = url;
+      if (/[가-힣]/.test(text)) name.lang = 'ko';
+      const heading = element('h3');
+      heading.append(name);
+      const label = element('div');
+      label.append(heading);
+      if (detail) label.append(element('p', detail));
+      const item = element('article');
+      item.dataset.year = year;
+      item.append(element('span',year,'year'),label);
+      if (rawCategory) item.append(element('span',rawCategory,'tag'));
+      patents.push(item);
     } else if (section === 'News') {
       const li=element('li');
       if(url) { const a=element('a',text); a.href=url; li.append(a); }
@@ -120,9 +136,14 @@ function applyWebsiteContent(csv) {
       news.push(li);
     }
   }
-  if (pubs && usePublicationCatalog) {
+  if (pubs && usePublicationCatalog && useKciCatalog) {
     publications.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
     pubs.replaceChildren(...publications);
+  }
+  if (patentList && useKciCatalog) {
+    patents.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
+    patentList.replaceChildren(...(patents.length ? patents : [element('p', 'No patent records listed.')]));
+    document.documentElement.dataset.patentSource = 'google-sheets';
   }
   const newsList = document.querySelector('#news-list');
   if (newsList && news.length) newsList.replaceChildren(...news);
@@ -165,7 +186,7 @@ function applyWebsiteContent(csv) {
   }
   applyFilter();
   document.documentElement.dataset.contentSource = 'google-sheets';
-  if (pubs && usePublicationCatalog) document.documentElement.dataset.publicationSource = 'google-sheets';
+  if (pubs && usePublicationCatalog && useKciCatalog) document.documentElement.dataset.publicationSource = 'google-sheets';
 }
 async function loadWebsiteContent(url) {
   const address = httpsUrl(url);
