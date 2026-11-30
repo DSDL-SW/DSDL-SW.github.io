@@ -1,0 +1,151 @@
+// Published Website tab only.
+window.DSDL_CONTENT_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ60lZIlczCIoS2cLNm_ULw2pV9pH0UFEGmudKbrbGUtmhTHne7nna78MDI_g0o2mfBzu3lefZvPjKJ/pub?gid=1546933128&single=true&output=csv';
+
+const filters = document.querySelector('.filters');
+const buttons = filters ? [...filters.querySelectorAll('button')] : [];
+const pubs = document.querySelector('#pubs');
+let activeFilter = 'all';
+function applyFilter(announce = false) {
+  if (!pubs) return;
+  const entries = [...pubs.querySelectorAll('article')];
+  entries.forEach(p => p.hidden = activeFilter !== 'all' && p.dataset.field !== activeFilter);
+  const n=entries.filter(p => !p.hidden).length;
+  document.querySelector('#filter-status').textContent = `${n} ${n === 1 ? 'publication' : 'publications'}`;
+  if (announce) pubs.scrollTop=0;
+}
+if (filters) { filters.hidden = false; applyFilter(); }
+buttons.forEach(button => button.addEventListener('click', () => {
+  activeFilter = button.dataset.filter;
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  applyFilter(true);
+}));
+
+function parseCsv(csv) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i=0; i<csv.length; i++) {
+    const c=csv[i];
+    if (c === '"') {
+      if (quoted && csv[i+1] === '"') { cell += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && c === ',') {
+      row.push(cell); cell = '';
+    } else if (!quoted && (c === '\n' || c === '\r')) {
+      if (c === '\r' && csv[i+1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (quoted) throw new Error('CSV has an unclosed quote');
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+function element(tag, value, cls) {
+  const el = document.createElement(tag);
+  if (value) el.textContent = value;
+  if (cls) el.className = cls;
+  return el;
+}
+function applyWebsiteContent(csv) {
+  const [headers, ...rows] = parseCsv(csv.replace(/^\uFEFF/, ''));
+  const expected = ['Section','Key','Text','Detail','URL','Year','Category'];
+  if (!headers || expected.some((h,i)=>h!==headers[i]) || rows.length < 1) return;
+  const tags = { health:'Healthcare', env:'Environment', etc:'ETC' };
+  const usePublicationCatalog = rows.some(r => r[0] === 'Settings' && r[1] === 'publications_v2' && r[2] === 'yes');
+  const copies = new Map();
+  document.querySelectorAll('[data-copy]').forEach(n => {
+    const nodes = copies.get(n.dataset.copy) || [];
+    copies.set(n.dataset.copy, [...nodes, n]);
+  });
+  const publications=[], courses=[], news=[], students=[];
+  const studentRoster = document.querySelector('#student-roster');
+  const studentKeys = new Set();
+  let studentRowsExist = false;
+  let studentRole = 'Undergraduate Researcher';
+  const emailNodes = [...document.querySelectorAll('[data-email], [data-email-ref]')];
+  for (const row of rows.slice(0,500)) {
+    const [section,key,text,detail,rawUrl,year,rawCategory] = Array.from({length:7},(_,i)=>(row[i]||'').trim());
+    const category = rawCategory === 'public' ? 'health' : rawCategory.toLowerCase();
+    if (section === 'Students') {
+      studentRowsExist = true;
+      if (studentRoster && text && key && !studentKeys.has(key)) {
+        studentKeys.add(key);
+        students.push({korean:text, english:detail, area:rawCategory});
+      }
+      continue;
+    }
+    if (!text) continue;
+    for (const node of copies.get(key) || []) node.textContent = text;
+    if (section === 'People' && key === 'student_role') { studentRole = text; studentRowsExist = true; }
+    if (section === 'Faculty' && /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(text)) {
+      for (const node of emailNodes) {
+        if (node.dataset.email === key || node.dataset.emailRef === key) {
+          const subject = node.dataset.emailSubject;
+          node.href = 'mailto:' + text + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+          if (node.dataset.email) node.textContent = text;
+        }
+      }
+    }
+    const url = httpsUrl(rawUrl);
+    if (pubs && section === 'Publications' && Object.hasOwn(tags,category) && /^\d{4}$/.test(year)) {
+      const a=element(url?'a':'span',text);
+      if(url) a.href=url;
+      const h=element('h3'); h.append(a);
+      const label=element('div'); label.append(h,element('p',detail));
+      const item=element('article'); item.dataset.field=category; item.dataset.year=year;
+      item.append(element('span',year,'year'),label,element('span',tags[category],'tag'));
+      publications.push(item);
+    } else if (section === 'Courses') {
+      courses.push(element('li',text));
+    } else if (section === 'News') {
+      const li=element('li');
+      if(url) { const a=element('a',text); a.href=url; li.append(a); }
+      else li.textContent=text;
+      if (detail) li.append(element("p",detail));
+      news.push(li);
+    }
+  }
+  if (pubs && usePublicationCatalog) {
+    publications.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
+    pubs.replaceChildren(...publications);
+  }
+  const courseList = document.querySelector('#course-list');
+  if (courseList && courses.length) courseList.replaceChildren(...courses);
+  const newsList = document.querySelector('#news-list');
+  if (newsList && news.length) newsList.replaceChildren(...news);
+  if (studentRoster && studentRowsExist) {
+    studentRoster.replaceChildren(...students.map(student => {
+      const article = element('article');
+      const heading = element('h3');
+      if (student.english) heading.append(element('span',student.english));
+      const korean = element('span',student.korean,'name-ko');
+      korean.lang = 'ko';
+      heading.append(korean);
+      article.append(heading,element('p',studentRole));
+      if (student.area) {
+        const area = element('p',null,'student-area');
+        area.append(element('strong','Research Area: '),document.createTextNode(student.area));
+        article.append(area);
+      }
+      return article;
+    }));
+    document.documentElement.dataset.studentSource = 'google-sheets';
+  }
+  applyFilter();
+  document.documentElement.dataset.contentSource = 'google-sheets';
+  if (pubs && usePublicationCatalog) document.documentElement.dataset.publicationSource = 'google-sheets';
+}
+async function loadWebsiteContent(url) {
+  const address = httpsUrl(url);
+  if (!address || new URL(address).hostname !== 'docs.google.com') return;
+  try {
+    const response = await fetch(address, {credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(7500)});
+    if (response.ok) applyWebsiteContent(await response.text());
+  } catch { /* Keep the built-in content when the feed is unavailable. */ }
+}
+if (window.DSDL_CONTENT_CSV) loadWebsiteContent(window.DSDL_CONTENT_CSV);
