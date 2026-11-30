@@ -1,1 +1,156 @@
-<!DOCTYPE html><html><head><meta http-equiv="Content-type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loading...</title><script type="text/javascript" src="./config.js"></script><meta name="description" content="A personal academic website."><link rel="preload" href="/dist/vendor.bf860293.js" as="script"><link rel="preload" href="/dist/vendor.8f6a94b5.css" as="style"><link rel="preload" href="/dist/client.11cf6a62.js" as="script"><link rel="preload" href="/dist/client.89ffbced.css" as="style"><link rel="preload" href="/dist/manifest.9d819c4d.js" as="script"><script type="text/javascript">!function(a){if(a.search){var l={};a.search.slice(1).split("&").forEach(function(a){var i=a.split("=");l[i[0]]=i.slice(1).join("=").replace(/~and~/g,"&")}),void 0!==l.p&&(console.log(a.pathname.slice(0,-1)),window.history.replaceState(null,null,a.pathname.slice(0,-1)+(l.p||"")+(l.q?"?"+l.q:"")+a.hash))}}(window.location)</script><link href="/dist/vendor.8f6a94b5.css" rel="stylesheet"><link href="/dist/client.89ffbced.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="app"></div><script type="text/javascript" src="/dist/manifest.9d819c4d.js"></script><script type="text/javascript" src="/dist/vendor.bf860293.js"></script><script type="text/javascript" src="/dist/client.11cf6a62.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://dsdl-sw.github.io/"><meta name="description" content="DSDL Lab at Kongju National University studies biosignals, the marine environment, and public health using statistics and deep learning."><title>DSDL Lab | Seungwon Oh · Kongju National University</title><style>
+:root{--ink:#132848;--muted:#415873;--dark:#102440;--mint:#a8d7ff;--line:#dce6f0;--green:#17569c;--wash:#f1f6fc;--w:1180px}
+*{box-sizing:border-box}html{scroll-padding-top:6rem}body{margin:0;color:var(--ink);background:#fff;font:1rem/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;word-break:normal}a{color:var(--green);text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #236bc3;outline-offset:4px}button{font:inherit}[hidden]{display:none!important}p,h1,h2,h3,figure{margin:0}small{font-size:.82rem}.wrap{max-width:var(--w);margin:auto;width:calc(100% - 80px)}.top{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line)}.bar{display:flex;justify-content:space-between;align-items:center;min-height:77px;gap:25px}.brand{display:flex;gap:12px;align-items:center;font-size:1.22rem;font-weight:820;letter-spacing:-.03em;text-decoration:none;line-height:1.25;color:var(--ink)}.brand small{display:block;margin-top:4px;font-size:.67rem;letter-spacing:.11em;color:var(--muted);font-weight:690}.logo{display:grid;place-items:center;width:40px;height:40px;background:var(--dark);border-radius:9px}.logo svg,.glyph svg{width:28px;fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav{display:flex;align-items:center;gap:clamp(14px,2.3vw,28px);font-size:.93rem;font-weight:690}nav a{text-decoration:none;color:var(--ink);white-space:nowrap}nav .nav-join{border:1px solid #96b9dc;color:var(--green);padding:6px 13px;border-radius:7px}nav a:hover{text-decoration:underline}
+.hero{background:var(--dark);color:#f6faff}.hero-grid{min-height:510px;display:grid;align-items:center;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,76px);padding:56px 0}.eyebrow,.kicker{font-weight:800;font-size:.83rem;letter-spacing:.1em}.eyebrow{color:var(--mint);letter-spacing:.03em;display:flex;gap:9px;align-items:center}.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--mint)}h1{font-size:clamp(2.45rem,4.3vw,4.5rem);letter-spacing:-.058em;line-height:1.2;margin:19px 0 23px;font-weight:840}h1 em{font-style:normal;color:var(--mint)}.intro p{max-width:35rem;color:#c4d7ee;font-size:1.06rem}.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:29px}.button{display:inline-flex;text-decoration:none;font-weight:800;align-items:center;justify-content:center;min-height:46px;padding:8px 17px;border:1px solid transparent;border-radius:7px;white-space:nowrap}.button:hover{text-decoration:underline}.primary{background:var(--mint);color:#0f305b}.ghost{color:#edf6ff;border-color:#627eab}.hero-art{position:relative;border-radius:14px;border:1px solid #3d6191;background:#163257;overflow:hidden}.hero-art svg{width:100%;height:auto;display:block}.hero-art figcaption{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 15px;border-top:1px solid #395d89;color:#c5d9f0}.plot-chip{font-size:.72rem;letter-spacing:.08em;font-weight:730;color:var(--mint)}
+.section{padding:66px 0}.section-head{margin-bottom:26px}.kicker{color:var(--green);margin-bottom:7px}h2{font-size:clamp(1.9rem,3.1vw,2.85rem);letter-spacing:-.065em;line-height:1.23}h3{font-size:1.18rem;letter-spacing:-.028em;line-height:1.42}.section-head>p:not(.kicker){margin-top:9px;color:var(--muted)}.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.research-grid article{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}.research-grid p,.profile p:not(.kicker),.dual p:not(.kicker){color:var(--muted)}.research-grid article a{margin-top:auto;padding-top:5px;font-weight:680;font-size:.91rem}.glyph{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#e8f2ff}.glyph svg{stroke:var(--green)}.tint{background:var(--wash)}.profile{display:grid;grid-template-columns:150px minmax(0,660px);gap:38px;align-items:center}.profile img{width:100%;height:auto;border-radius:12px;display:block}.profile h2 span{font-size:.56em;letter-spacing:-.02em;color:var(--muted);display:inline-block}.profile .role{font-weight:730;margin:9px 0}.profile a{display:inline-block;margin-top:11px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button{border:1px solid #a8bdd6;border-radius:50px;padding:5px 14px;background:#fff;color:var(--ink);cursor:pointer;font-size:.9rem}.filters button[aria-pressed=true]{background:#174c87;color:#fff;border-color:#174c87}.pub-list{border-top:1px solid var(--line)}.pub-list article{display:grid;grid-template-columns:54px 1fr auto;align-items:start;gap:15px;padding:17px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.pub-list h3{font-size:1rem}.pub-list h3 a{color:var(--ink);text-decoration:none}.pub-list h3 a:hover{text-decoration:underline}.pub-list p{color:var(--muted);font-size:.91rem;margin-top:3px}.year{font-variant-numeric:tabular-nums;font-weight:780;color:var(--green)}.tag{background:#edf4ff;border-radius:4px;color:var(--green);padding:2px 8px;font-size:.84rem}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:36px}.simple{padding-left:1.2rem;margin:13px 0 9px}.simple li+li{margin-top:6px}.join-panel{background:var(--dark);color:white;padding:clamp(24px,4.5vw,48px);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:26px}.join-panel .kicker{color:var(--mint)}.join-panel p:not(.kicker){margin-top:10px;color:#c4d7ee;max-width:36rem}.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:24px 0;color:var(--muted)}footer{border-top:1px solid var(--line)}.sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:fixed;top:6px;left:6px;z-index:2;background:#fff;padding:10px}
+@media(max-width:860px){.wrap{width:calc(100% - 44px)}.hero-grid{min-height:0;gap:24px}nav{gap:14px}.research-grid article{padding:17px}}
+@media(max-width:690px){html{scroll-padding-top:8rem}.wrap{width:calc(100% - 34px)}.bar{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 0}nav{width:100%;overflow-x:auto;padding:2px 3px 5px;gap:15px}.brand small{font-size:.61rem}.hero-grid{grid-template-columns:1fr;padding:38px 0 32px;gap:28px}.hero-art svg{aspect-ratio:520/310}.section{padding:43px 0}.research-grid,.dual{grid-template-columns:1fr}.profile{grid-template-columns:86px minmax(0,1fr);gap:15px;align-items:start}.pub-list article{grid-template-columns:42px 1fr;gap:6px 9px}.tag{grid-column:2;justify-self:start}.join-panel{align-items:flex-start;flex-direction:column}.foot{justify-content:flex-start}}
+
+@media(max-width:410px){h1{font-size:clamp(1.9rem,8vw,2.55rem)}}
+
+/* Use the original, unaltered logo. Crop its blank margins only in the navbar. */
+.logo{width:62px;height:52px;overflow:hidden;background:#fff;border:1px solid var(--line);flex:none;position:relative}
+.logo img{width:98px;height:98px;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-52%)}
+[data-copy]{white-space:pre-line}
+
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="#home"><span class="logo" aria-hidden="true"><img src="/static/logo_01.png" width="1024" height="1024" alt=""></span><span>DSDL Lab<small>DATA SCIENCE WITH DEEP LEARNING</small></span></a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#people">Faculty</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#news">News</a><a class="nav-join" href="#join">Join Us</a></nav></div></header>
+<main id="main">
+<section class="hero" id="home"><div class="wrap hero-grid"><div class="intro"><div class="eyebrow"><span></span> Kongju National University · Department of Artificial Intelligence</div>
+<h1>Finding patterns.<br>Quantifying <em>uncertainty.</em></h1>
+<p data-copy="home_intro">We combine statistics and deep learning to study sleep, the ocean, and public health. We ask not just what might happen next, but how much confidence to place in the forecast.</p>
+<div class="actions"><a class="button primary" href="#research">Explore Our Research</a><a class="button ghost" href="#join">Get in Touch</a></div></div>
+<figure class="hero-art"><svg id="signal" viewBox="0 0 520 330" role="img" aria-labelledby="sig-title" preserveAspectRatio="xMidYMid slice"><title id="sig-title">Illustration of a time-series forecast and its uncertainty band</title><defs><pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0V29" fill="none" stroke="#50709b" stroke-opacity=".23"/></pattern><linearGradient id="band" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#77bfff" stop-opacity=".42"/><stop offset="1" stop-color="#5898ed" stop-opacity=".08"/></linearGradient></defs><rect width="520" height="330" fill="url(#grid)"/><g transform="translate(13 12)"><path d="M25 260H480M25 260V52" fill="none" stroke="#587aa8" stroke-opacity=".7"/><path d="M295 52V260" stroke="#93aed5" stroke-dasharray="4 6"/><path d="M295 191C331 176 350 59 393 69S434 133 480 54L480 196C436 235 415 156 384 166S328 226 295 191Z" fill="url(#band)"/><path d="M25 203 C44 202 55 151 71 162 S89 207 104 192 122 111 141 126 162 203 184 183 209 134 225 143 250 209 266 200 282 188 295 191" stroke="#e8f9ff" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M295 191 C329 202 350 108 392 121 S435 177 480 128" fill="none" stroke="#9ed5ff" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle cx="295" cy="191" r="4.5" fill="#b4e1ff"/><g fill="#c2d7ee" font-size="13" font-family="system-ui"><text x="27" y="286">Observed</text><text x="302" y="286">Forecast</text></g></g></svg><figcaption><span class="plot-chip">FORECASTING & UNCERTAINTY</span><small>Illustration · not measured data</small></figcaption></figure></div></section>
+
+<section class="wrap section" id="research"><div class="section-head"><p class="kicker">RESEARCH</p><h2>Research Areas</h2></div>
+<div class="research-grid">
+<article><div class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 16h6l3-8 5 16 4-8h8"/></svg></div><h3>Biosignals &amp; Healthcare</h3><p data-copy="health_description">We use EEG and other polysomnography signals to estimate how long it takes to fall asleep and quantify uncertainty in those estimates.</p><a href="https://doi.org/10.1109/TSMC.2026.3661918">Read the sleep onset study</a></article>
+<article><div class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 10c4 0 4-3 8-3s6 3 10 3 5-3 8-3M3 17c4 0 4-3 8-3s6 3 10 3 5-3 8-3M3 24c4 0 4-3 8-3s6 3 10 3 5-3 8-3"/></svg></div><h3>Marine &amp; Environmental Forecasting</h3><p data-copy="marine_description">We model how sea surface temperature varies across space and time, forecasting both future conditions and their prediction intervals.</p><a href="https://doi.org/10.1007/s00477-026-03197-z">Read the STUMP-Net study</a></article>
+<article><div class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 25V16m7 9V9m7 16V13m7 12V5"/></svg></div><h3>Public Health Data Science</h3><p data-copy="public_health_description">We use regional surveillance data to study where and when infections occur and to forecast changes in case counts.</p><a href="https://doi.org/10.1016/j.jiph.2026.103357">Read the national surveillance study</a></article>
+</div></section>
+
+<div class="tint"><section class="wrap section profile" id="people"><img src="/static/osw.jpg" width="354" height="472" loading="lazy" alt="Portrait of Professor Seungwon Oh"><div><p class="kicker">FACULTY</p><h2>Seungwon Oh</h2><p class="role" data-copy="faculty_role">Assistant Professor, Department of Artificial Intelligence · Ph.D. in Statistics</p><p data-copy="faculty_bio">My background is in statistics. I develop deep learning methods for complex time series and physiological signals, working with collaborators on medical imaging and prognosis, sleep analysis, and marine environmental modeling.</p><a href="mailto:swoh@kongju.ac.kr">swoh@kongju.ac.kr</a></div></section></div>
+
+<section class="wrap section" id="publications"><div class="section-head"><p class="kicker">PUBLICATIONS</p><h2>Selected Publications</h2><p>Browse published work by research area.</p></div>
+<div class="filters" aria-label="Filter publications by research area" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="health" aria-pressed="false">Healthcare</button><button type="button" data-filter="env" aria-pressed="false">Marine &amp; Environment</button><button type="button" data-filter="public" aria-pressed="false">Public Health</button></div>
+<p class="sr-only" id="filter-status" aria-live="polite"></p>
+<div id="pubs" class="pub-list"><article data-field="health"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1109/TSMC.2026.3661918">Pre-Estimation System of Falling Asleep Process Using Distribution-Based Deep Learning Model With Polysomnography</a></h3><p>IEEE Transactions on Systems, Man, and Cybernetics: Systems</p></div><span class="tag">Healthcare</span></article>
+<article data-field="env"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1007/s00477-026-03197-z">STUMP-Net: a spatiotemporal uncertainty-aware mixture probabilistic network for long-term SST forecasting on the Korean Peninsula</a></h3><p>Stochastic Environmental Research and Risk Assessment</p></div><span class="tag">Marine &amp; Environment</span></article>
+<article data-field="public"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p>Journal of Infection and Public Health</p></div><span class="tag">Public Health</span></article>
+<article data-field="health"><span class="year">2025</span><div><h3><a href="https://doi.org/10.1038/s41539-025-00340-3">Personalized targeted memory reactivation enhances consolidation of challenging memories via slow wave and spindle dynamics</a></h3><p>npj Science of Learning</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1109/JBHI.2024.3386885">MEDi-SOL: Multi Ensemble Distribution Model for Estimating Sleep Onset Latency</a></h3><p>IEEE Journal of Biomedical and Health Informatics</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1109/TNSRE.2024.3396169">Association Between Sleep Quality and Deep Learning-Based Sleep Onset Latency Distribution Using an Electroencephalogram</a></h3><p>IEEE Transactions on Neural Systems and Rehabilitation Engineering</p></div><span class="tag">Healthcare</span></article></div></section>
+
+<div class="tint"><div class="wrap section dual">
+<section id="teaching"><p class="kicker">TEACHING</p><h2>Teaching</h2><ul class="simple" id="course-list"><li>Probability and Statistics</li><li>Digital Signal Processing</li></ul><p data-copy="teaching_description">Courses connect mathematical concepts with real data and hands-on coding.</p></section>
+<section id="news"><p class="kicker">NEWS</p><h2>Lab News</h2><ul class="simple news" id="news-list"><li><a href="https://pro.kongju.ac.kr/KNU/16683/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGS05VJTJGMjExMyUyRjQzMTcwMyUyRmFydGNsVmlldy5kbyUzRg%3D%3D">AI and Health Administration collaborate on infectious disease forecasting</a></li><li><a href="https://www.kongju.ac.kr/KNU/16683/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGS05VJTJGMjExMyUyRjQyNDc4MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D">Study on sea surface temperature forecasting around the Korean Peninsula published</a></li></ul></section>
+</div></div>
+
+<section class="wrap section" id="join"><div class="join-panel"><div><p class="kicker">JOIN & COLLABORATE</p><h2>Work With Us</h2><p data-copy="join_description">If you’re interested in undergraduate research, graduate study, or collaboration, email us with a brief introduction and the topics you’d like to explore.</p></div><a class="button primary" href="mailto:swoh@kongju.ac.kr?subject=DSDL%20Lab%20Research%20Inquiry">Email the Lab</a></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>DSDL Lab</strong><br>Department of Artificial Intelligence · Cheonan Campus</div><a href="/archive.html">Previous Website &amp; Full Publication List</a></div></footer>
+<script>
+// Published Website tab only.
+window.DSDL_CONTENT_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ60lZIlczCIoS2cLNm_ULw2pV9pH0UFEGmudKbrbGUtmhTHne7nna78MDI_g0o2mfBzu3lefZvPjKJ/pub?gid=1546933128&single=true&output=csv';
+
+const filters = document.querySelector('.filters');
+const buttons = [...filters.querySelectorAll('button')];
+const pubs = document.querySelector('#pubs');
+let activeFilter = 'all';
+function applyFilter(announce = false) {
+  const entries = [...pubs.querySelectorAll('article')];
+  entries.forEach(p => p.hidden = activeFilter !== 'all' && p.dataset.field !== activeFilter);
+  if (announce) {
+    const n=entries.filter(p => !p.hidden).length;
+    document.querySelector('#filter-status').textContent = `Showing ${n} ${n === 1 ? 'publication' : 'publications'}`;
+  }
+}
+filters.hidden = false;
+buttons.forEach(button => button.addEventListener('click', () => {
+  activeFilter = button.dataset.filter;
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  applyFilter(true);
+}));
+
+function parseCsv(csv) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i=0; i<csv.length; i++) {
+    const c=csv[i];
+    if (c === '"') {
+      if (quoted && csv[i+1] === '"') { cell += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && c === ',') {
+      row.push(cell); cell = '';
+    } else if (!quoted && (c === '\n' || c === '\r')) {
+      if (c === '\r' && csv[i+1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (quoted) throw new Error('CSV has an unclosed quote');
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+function element(tag, value, cls) {
+  const el = document.createElement(tag);
+  if (value) el.textContent = value;
+  if (cls) el.className = cls;
+  return el;
+}
+function applyWebsiteContent(csv) {
+  const [headers, ...rows] = parseCsv(csv.replace(/^\uFEFF/, ''));
+  const expected = ['Section','Key','Text','Detail','URL','Year','Category'];
+  if (!headers || expected.some((h,i)=>h!==headers[i]) || rows.length < 1) return;
+  const tags = { health:'Healthcare', env:'Marine & Environment', public:'Public Health' };
+  const copies = new Map([...document.querySelectorAll('[data-copy]')].map(n=>[n.dataset.copy,n]));
+  const publications=[], courses=[], news=[];
+  for (const row of rows.slice(0,500)) {
+    const [section,key,text,detail,rawUrl,year,category] = Array.from({length:7},(_,i)=>(row[i]||'').trim());
+    if (!text) continue;
+    if (copies.has(key)) copies.get(key).textContent = text;
+    const url = httpsUrl(rawUrl);
+    if (section === 'Publications' && Object.hasOwn(tags,category) && /^\d{4}$/.test(year)) {
+      const a=element(url?'a':'span',text);
+      if(url) a.href=url;
+      const h=element('h3'); h.append(a);
+      const label=element('div'); label.append(h,element('p',detail));
+      const item=element('article'); item.dataset.field=category;
+      item.append(element('span',year,'year'),label,element('span',tags[category],'tag'));
+      publications.push(item);
+    } else if (section === 'Courses') {
+      courses.push(element('li',text));
+    } else if (section === 'News') {
+      const li=element('li');
+      if(url) { const a=element('a',text); a.href=url; li.append(a); }
+      else li.textContent=text;
+      news.push(li);
+    }
+  }
+  if(publications.length) pubs.replaceChildren(...publications);
+  if(courses.length) document.querySelector('#course-list').replaceChildren(...courses);
+  if(news.length) document.querySelector('#news-list').replaceChildren(...news);
+  applyFilter();
+  document.documentElement.dataset.contentSource = 'google-sheets';
+}
+async function loadWebsiteContent(url) {
+  const address = httpsUrl(url);
+  if (!address || new URL(address).hostname !== 'docs.google.com') return;
+  try {
+    const response = await fetch(address, {credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(7500)});
+    if (response.ok) applyWebsiteContent(await response.text());
+  } catch { /* Keep the built-in content when the feed is unavailable. */ }
+}
+if (window.DSDL_CONTENT_CSV) loadWebsiteContent(window.DSDL_CONTENT_CSV);
+
+</script>
+</body></html>
