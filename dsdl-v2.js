@@ -1,3 +1,14 @@
+// Preserve bookmarks from the original single-page layout.
+if (location.pathname === '/' || location.pathname === '/index.html') {
+  const oldSections = new Map([['#people','/people.html'], ['#publications','/publications.html'], ['#news','/news.html']]);
+  const followOldSection = () => {
+    const page = oldSections.get(location.hash);
+    if (page) location.replace(page + location.search);
+  };
+  followOldSection();
+  window.addEventListener('hashchange', followOldSection);
+}
+
 // Published Website tab only.
 window.DSDL_CONTENT_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ60lZIlczCIoS2cLNm_ULw2pV9pH0UFEGmudKbrbGUtmhTHne7nna78MDI_g0o2mfBzu3lefZvPjKJ/pub?gid=1546933128&single=true&output=csv';
 
