@@ -73,20 +73,21 @@ function applyWebsiteContent(csv) {
     const nodes = copies.get(n.dataset.copy) || [];
     copies.set(n.dataset.copy, [...nodes, n]);
   });
-  const publications=[], courses=[], news=[], students=[];
+  const publications=[], news=[], students=[];
   const studentRoster = document.querySelector('#student-roster');
   const studentKeys = new Set();
   let studentRowsExist = false;
   let studentRole = 'Undergraduate Researcher';
   const emailNodes = [...document.querySelectorAll('[data-email], [data-email-ref]')];
   for (const row of rows.slice(0,500)) {
-    const [section,key,text,detail,rawUrl,year,rawCategory] = Array.from({length:7},(_,i)=>(row[i]||'').trim());
+    const [section,key,text,detail,rawUrl,year,rawCategory,rawGroup] = Array.from({length:8},(_,i)=>(row[i]||'').trim());
     const category = rawCategory === 'public' ? 'health' : rawCategory.toLowerCase();
     if (section === 'Students') {
       studentRowsExist = true;
       if (studentRoster && text && key && !studentKeys.has(key)) {
         studentKeys.add(key);
-        students.push({korean:text, english:detail, area:rawCategory});
+        const group = rawGroup.toLowerCase();
+        students.push({korean:text, english:detail, area:rawCategory, group:['phd','masters'].includes(group) ? group : 'undergraduate'});
       }
       continue;
     }
@@ -111,8 +112,6 @@ function applyWebsiteContent(csv) {
       const item=element('article'); item.dataset.field=category; item.dataset.year=year;
       item.append(element('span',year,'year'),label,element('span',tags[category],'tag'));
       publications.push(item);
-    } else if (section === 'Courses') {
-      courses.push(element('li',text));
     } else if (section === 'News') {
       const li=element('li');
       if(url) { const a=element('a',text); a.href=url; li.append(a); }
@@ -125,26 +124,43 @@ function applyWebsiteContent(csv) {
     publications.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
     pubs.replaceChildren(...publications);
   }
-  const courseList = document.querySelector('#course-list');
-  if (courseList && courses.length) courseList.replaceChildren(...courses);
   const newsList = document.querySelector('#news-list');
   if (newsList && news.length) newsList.replaceChildren(...news);
   if (studentRoster && studentRowsExist) {
-    studentRoster.replaceChildren(...students.map(student => {
-      const article = element('article');
-      const heading = element('h3');
-      if (student.english) heading.append(element('span',student.english));
-      const korean = element('span',student.korean,'name-ko');
-      korean.lang = 'ko';
-      heading.append(korean);
-      article.append(heading,element('p',studentRole));
-      if (student.area) {
-        const area = element('p',null,'student-area');
-        area.append(element('strong','Research Area: '),document.createTextNode(student.area));
-        article.append(area);
+    const researcherGroups = [
+      ['phd','PhD Students','PhD Student'],
+      ['masters','Master’s Students','Master’s Student'],
+      ['undergraduate','Undergraduate Researchers',studentRole]
+    ];
+    const nonempty = [];
+    for (const [key,label,role] of researcherGroups) {
+      const members = students.filter(student => student.group === key);
+      if (!members.length) continue;
+      const section = element('section',null,'researcher-group');
+      section.dataset.group = key;
+      const title = element('h3',label);
+      title.id = 'group-' + key;
+      section.setAttribute('aria-labelledby',title.id);
+      const roster = element('div',null,'roster');
+      for (const student of members) {
+        const article = element('article');
+        const heading = element('h4');
+        if (student.english) heading.append(element('span',student.english));
+        const korean = element('span',student.korean,'name-ko');
+        korean.lang = 'ko';
+        heading.append(korean);
+        article.append(heading,element('p',role));
+        if (student.area) {
+          const area = element('p',null,'student-area');
+          area.append(element('strong','Research Area: '),document.createTextNode(student.area));
+          article.append(area);
+        }
+        roster.append(article);
       }
-      return article;
-    }));
+      section.append(title,roster);
+      nonempty.push(section);
+    }
+    studentRoster.replaceChildren(...nonempty);
     document.documentElement.dataset.studentSource = 'google-sheets';
   }
   applyFilter();

@@ -36,17 +36,25 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline;text-dec
 #people .profile-card h3{font-size:1.55rem}
 .faculty-contact{display:flex;flex-wrap:wrap;gap:6px 16px}
 .faculty-contact a{overflow-wrap:anywhere}
-.roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.roster article{padding:20px;border:1px solid var(--line);border-radius:12px;background:white;overflow-wrap:anywhere}
-.roster h3 span{display:block}
-.roster .name-ko:not(:first-child){color:var(--muted);font-size:.89em;margin-top:3px}
-.roster p{color:var(--muted);margin-top:7px;font-size:.9rem}
-.roster .student-area{margin-top:14px}
 .foot address{font-style:normal;font-size:.9rem;margin-top:5px;max-width:49rem}
 .foot address span{display:block}
 .news-list{display:grid;gap:12px;list-style:none;padding:0;margin:0;max-width:53rem}
 .news-list li{margin:0;padding:18px 22px;border:1px solid var(--line);border-radius:10px}
 .news-list li p{margin-top:6px;color:var(--muted)}
-@media(max-width:860px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:690px){.hero-grid{padding:46px 0}.bar nav{flex-wrap:wrap;overflow:visible;gap:5px 13px}.roster article{padding:15px}}
-@media(max-width:370px){.roster{grid-template-columns:1fr}}
+
+@media(max-width:690px){.hero-grid{padding:46px 0}.bar nav{flex-wrap:wrap;overflow:visible;gap:5px 13px}}
+
+
+.hero h1{font-size:clamp(2.05rem,4.12vw,4.05rem);text-wrap:balance}
+.hero .eyebrow>span:first-child{flex:none}
+#join{border-top:1px solid var(--line)}
+.researcher-group{max-width:53rem}
+.researcher-group+.researcher-group{margin-top:26px}
+.researcher-group h3{margin:0 0 10px;color:var(--green);font-size:1.1rem}
+.roster article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+.roster article:last-child{border-bottom:1px solid var(--line)}
+.roster h4{margin:0;font-size:1.05rem;font-weight:700;line-height:1.45}
+.roster .name-ko:not(:first-child){color:var(--muted);font-size:.89em;margin-inline-start:.55em;font-weight:550}
+.roster p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+.roster .student-area{margin-top:8px}
+@media(max-width:420px){.hero h1{font-size:clamp(1.8rem,8vw,2.35rem)}}
