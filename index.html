@@ -15,6 +15,13 @@
 .logo img{width:98px;height:98px;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-52%)}
 [data-copy]{white-space:pre-line}
 
+
+.profile{display:block}.profile>div{max-width:48rem}.uncertainty svg{aspect-ratio:520/336}
+.pub-count{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.pub-list{max-height:32rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px}
+.pub-list article:last-child{border-bottom:0}
+.pub-list:focus-visible{outline:3px solid #236bc3;outline-offset:4px}
+@media(max-width:690px){.pub-list{max-height:min(62vh,31rem);padding:0 12px}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -24,7 +31,24 @@
 <h1>Finding patterns.<br>Quantifying <em>uncertainty.</em></h1>
 <p data-copy="home_intro">We combine statistics and deep learning to study sleep, the ocean, and public health. We ask not just what might happen next, but how much confidence to place in the forecast.</p>
 <div class="actions"><a class="button primary" href="#research">Explore Our Research</a><a class="button ghost" href="#join">Get in Touch</a></div></div>
-<figure class="hero-art"><svg id="signal" viewBox="0 0 520 330" role="img" aria-labelledby="sig-title" preserveAspectRatio="xMidYMid slice"><title id="sig-title">Illustration of a time-series forecast and its uncertainty band</title><defs><pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0V29" fill="none" stroke="#50709b" stroke-opacity=".23"/></pattern><linearGradient id="band" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#77bfff" stop-opacity=".42"/><stop offset="1" stop-color="#5898ed" stop-opacity=".08"/></linearGradient></defs><rect width="520" height="330" fill="url(#grid)"/><g transform="translate(13 12)"><path d="M25 260H480M25 260V52" fill="none" stroke="#587aa8" stroke-opacity=".7"/><path d="M295 52V260" stroke="#93aed5" stroke-dasharray="4 6"/><path d="M295 191C331 176 350 59 393 69S434 133 480 54L480 196C436 235 415 156 384 166S328 226 295 191Z" fill="url(#band)"/><path d="M25 203 C44 202 55 151 71 162 S89 207 104 192 122 111 141 126 162 203 184 183 209 134 225 143 250 209 266 200 282 188 295 191" stroke="#e8f9ff" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M295 191 C329 202 350 108 392 121 S435 177 480 128" fill="none" stroke="#9ed5ff" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle cx="295" cy="191" r="4.5" fill="#b4e1ff"/><g fill="#c2d7ee" font-size="13" font-family="system-ui"><text x="27" y="286">Observed</text><text x="302" y="286">Forecast</text></g></g></svg><figcaption><span class="plot-chip">FORECASTING & UNCERTAINTY</span><small>Illustration · not measured data</small></figcaption></figure></div></section>
+<figure class="hero-art uncertainty"><svg viewBox="0 0 520 336" role="img" aria-labelledby="uncertainty-title uncertainty-desc">
+<title id="uncertainty-title">Same estimate, different uncertainty</title>
+<desc id="uncertainty-desc">Two illustrative probability distributions share the same center. A narrow curve represents lower uncertainty, and a wider curve represents higher uncertainty. There is no time axis.</desc>
+<defs><radialGradient id="plot-glow"><stop stop-color="#244d80"/><stop offset="1" stop-color="#163257"/></radialGradient><linearGradient id="low-fill" x2="0" y2="1"><stop stop-color="#91d6ff" stop-opacity=".57"/><stop offset="1" stop-color="#91d6ff" stop-opacity=".05"/></linearGradient><linearGradient id="high-fill" x2="0" y2="1"><stop stop-color="#849afa" stop-opacity=".6"/><stop offset="1" stop-color="#849afa" stop-opacity=".07"/></linearGradient></defs>
+<rect width="520" height="336" fill="url(#plot-glow)"/>
+<g font-family="system-ui,sans-serif">
+  <text x="34" y="42" fill="#f3f8ff" font-size="21" font-weight="700">Same estimate, different uncertainty</text>
+  <text x="34" y="76" fill="#a8d7ff" font-size="14" font-weight="700">NARROWER RANGE</text>
+  <text x="34" y="196" fill="#b3c0ff" font-size="14" font-weight="700">WIDER RANGE</text>
+  <path d="M35 162H485M35 282H485" stroke="#6e8ab2" opacity=".6"/>
+  <path d="M260 88V302" stroke="#e2eeff" stroke-opacity=".7" stroke-dasharray="3 6"/>
+  <path d="M87 162C164 162 192 161 219 133C237 114 245 88 260 88C275 88 283 114 301 133C328 161 356 162 433 162Z" fill="url(#low-fill)"/>
+  <path d="M87 162C164 162 192 161 219 133C237 114 245 88 260 88C275 88 283 114 301 133C328 161 356 162 433 162" fill="none" stroke="#9cddff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M35 282C85 282 106 280 144 269C196 253 223 236 260 236C297 236 324 253 376 269C414 280 435 282 485 282Z" fill="url(#high-fill)"/>
+  <path d="M35 282C85 282 106 280 144 269C196 253 223 236 260 236C297 236 324 253 376 269C414 280 435 282 485 282" fill="none" stroke="#b0beff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="260" cy="162" r="4.5" fill="#e8f3ff"/><circle cx="260" cy="282" r="4.5" fill="#e8f3ff"/>
+  <text x="260" y="320" text-anchor="middle" fill="#ddeaff" font-size="14" font-weight="650">Same point estimate</text>
+</g></svg><figcaption><span class="plot-chip">PREDICTIVE UNCERTAINTY</span><small>Illustration · not measured data</small></figcaption></figure></div></section>
 
 <section class="wrap section" id="research"><div class="section-head"><p class="kicker">RESEARCH</p><h2>Research Areas</h2></div>
 <div class="research-grid">
@@ -33,17 +57,34 @@
 <article><div class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 25V16m7 9V9m7 16V13m7 12V5"/></svg></div><h3>Public Health Data Science</h3><p data-copy="public_health_description">We use regional surveillance data to study where and when infections occur and to forecast changes in case counts.</p><a href="https://doi.org/10.1016/j.jiph.2026.103357">Read the national surveillance study</a></article>
 </div></section>
 
-<div class="tint"><section class="wrap section profile" id="people"><img src="/static/osw.jpg" width="354" height="472" loading="lazy" alt="Portrait of Professor Seungwon Oh"><div><p class="kicker">FACULTY</p><h2>Seungwon Oh</h2><p class="role" data-copy="faculty_role">Assistant Professor, Department of Artificial Intelligence · Ph.D. in Statistics</p><p data-copy="faculty_bio">My background is in statistics. I develop deep learning methods for complex time series and physiological signals, working with collaborators on medical imaging and prognosis, sleep analysis, and marine environmental modeling.</p><a href="mailto:swoh@kongju.ac.kr">swoh@kongju.ac.kr</a></div></section></div>
+<div class="tint"><section class="wrap section profile" id="people"><div><p class="kicker">FACULTY</p><h2>Seungwon Oh</h2><p class="role" data-copy="faculty_role">Assistant Professor, Department of Artificial Intelligence · Ph.D. in Statistics</p><p data-copy="faculty_bio">My background is in statistics. I develop deep learning methods for complex time series and physiological signals, working with collaborators on medical imaging and prognosis, sleep analysis, and marine environmental modeling.</p><a href="mailto:swoh@kongju.ac.kr">swoh@kongju.ac.kr</a></div></section></div>
 
-<section class="wrap section" id="publications"><div class="section-head"><p class="kicker">PUBLICATIONS</p><h2>Selected Publications</h2><p>Browse published work by research area.</p></div>
-<div class="filters" aria-label="Filter publications by research area" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="health" aria-pressed="false">Healthcare</button><button type="button" data-filter="env" aria-pressed="false">Marine &amp; Environment</button><button type="button" data-filter="public" aria-pressed="false">Public Health</button></div>
-<p class="sr-only" id="filter-status" aria-live="polite"></p>
-<div id="pubs" class="pub-list"><article data-field="health"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1109/TSMC.2026.3661918">Pre-Estimation System of Falling Asleep Process Using Distribution-Based Deep Learning Model With Polysomnography</a></h3><p>IEEE Transactions on Systems, Man, and Cybernetics: Systems</p></div><span class="tag">Healthcare</span></article>
-<article data-field="env"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1007/s00477-026-03197-z">STUMP-Net: a spatiotemporal uncertainty-aware mixture probabilistic network for long-term SST forecasting on the Korean Peninsula</a></h3><p>Stochastic Environmental Research and Risk Assessment</p></div><span class="tag">Marine &amp; Environment</span></article>
-<article data-field="public"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p>Journal of Infection and Public Health</p></div><span class="tag">Public Health</span></article>
-<article data-field="health"><span class="year">2025</span><div><h3><a href="https://doi.org/10.1038/s41539-025-00340-3">Personalized targeted memory reactivation enhances consolidation of challenging memories via slow wave and spindle dynamics</a></h3><p>npj Science of Learning</p></div><span class="tag">Healthcare</span></article>
-<article data-field="health"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1109/JBHI.2024.3386885">MEDi-SOL: Multi Ensemble Distribution Model for Estimating Sleep Onset Latency</a></h3><p>IEEE Journal of Biomedical and Health Informatics</p></div><span class="tag">Healthcare</span></article>
-<article data-field="health"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1109/TNSRE.2024.3396169">Association Between Sleep Quality and Deep Learning-Based Sleep Onset Latency Distribution Using an Electroencephalogram</a></h3><p>IEEE Transactions on Neural Systems and Rehabilitation Engineering</p></div><span class="tag">Healthcare</span></article></div></section>
+<section class="wrap section" id="publications"><div class="section-head"><p class="kicker">PUBLICATIONS</p><h2>Publications</h2><p>Browse our journal publications by research area. Scroll the list to see earlier work.</p></div>
+<div class="filters" aria-label="Filter publications by research area" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="health" aria-pressed="false">Healthcare</button><button type="button" data-filter="env" aria-pressed="false">Environment</button><button type="button" data-filter="etc" aria-pressed="false">ETC</button></div>
+<p class="pub-count" id="filter-status" aria-live="polite">23 publications</p>
+<div id="pubs" class="pub-list" role="region" aria-label="Publication results" tabindex="0"><article data-field="health" data-year="2026"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p>Oh, S., Heo, Y., Kim, Y. C., Im, S., &amp; Kim, D. S · Journal of Infection and Public Health, 19, 103357</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2026"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1109/TSMC.2026.3661918">Pre-Estimation System of Falling Asleep Process Using Distribution-Based Deep Learning Model with Polysomnography</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Transactions on Systems, Man and Cybernetics: Systems. 56(6), 3895-3906</p></div><span class="tag">Healthcare</span></article>
+<article data-field="env" data-year="2026"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1007/s00477-026-03197-z">STUMP-Net: a spatiotemporal uncertainty-aware mixture probabilistic network for long-term SST forecasting on the Korean Peninsula</a></h3><p>Oh, S., Kwak, M. T., &amp; Ceong, H. T · Stochastic Environmental Research and Risk Assessment, 40(4), 71</p></div><span class="tag">Environment</span></article>
+<article data-field="etc" data-year="2026"><span class="year">2026</span><div><h3><a href="https://doi.org/10.37727/jkdas.2026.28.2.669">고차원 텍스트 임베딩 기반 동적 장애 이슈 트렌드 분석</a></h3><p>박준혁, 노민주, 안효범, &amp; 오승원 · Journal of The Korean Data Analysis Society, 28(2), 669-681</p></div><span class="tag">ETC</span></article>
+<article data-field="health" data-year="2025"><span class="year">2025</span><div><h3><a href="https://doi.org/10.1038/s41539-025-00340-3">Personalized targeted memory reactivation enhances consolidation of challenging memories via slow wave and spindle dynamics</a></h3><p>Shin, G. H., Kweon, Y. S., Oh, S., &amp; Lee, S. W · npj Science of Learning, 10(1), 47</p></div><span class="tag">Healthcare</span></article>
+<article data-field="env" data-year="2025"><span class="year">2025</span><div><h3><a href="https://doi.org/10.3390/w17071066">Statistical approach for the imputation of long-term seawater data around the Korean Peninsula from 1966 to 2021</a></h3><p>Kwak, M. T., Lee, K., Ceong, H. T., &amp; Oh, S · Water, 17(7), 1066</p></div><span class="tag">Environment</span></article>
+<article data-field="etc" data-year="2024"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1371/journal.pone.0311199">Parametric Seasonal-Trend Autoregressive Neural Network for Long-Term Crop Price Forecasting</a></h3><p>Hong, W., Choi, S. C., &amp; Oh, S · PLoS ONE</p></div><span class="tag">ETC</span></article>
+<article data-field="health" data-year="2024"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1109/JBHI.2024.3386885">MEDi-SOL: Multi Ensemble Distribution Model for Estimating Sleep Onset Latency</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Journal of Biomedical and Health Informatics</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2024"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1109/TNSRE.2024.3396169">Association Between Sleep Quality and Deep Learning-Based Sleep Onset Latency Distribution Using an Electroencephalogram</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Transactions on Neural Systems and Rehabilitation Engineering</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2024"><span class="year">2024</span><div><h3><a href="https://doi.org/10.21851/obr.48.01.202403.7">Effect of different head positions on three-dimensional facial images</a></h3><p>Yoon, J. H., Kim, D. G., Oh, S., Cho, J. H., &amp; Oh, M. H · Oral Biology Research, 48(1), 7-14</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2023"><span class="year">2023</span><div><h3><a href="https://doi.org/10.1186/s12859-023-05160-z">Deep learning model integrating positron emission tomography and clinical data for prognosis prediction in non-small cell lung cancer patients</a></h3><p>Oh, S., Kang, S. R., Oh, I. J., &amp; Kim, M. S · BMC bioinformatics, 24, 39</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2022"><span class="year">2022</span><div><h3><a href="https://doi.org/10.1016/j.jormas.2022.07.002">Comparison of short-term condylar positional changes in mandibular prognathism after surgery-first approach: Symmetric setback versus asymmetric setback</a></h3><p>Park, C. H., Jeon, J. B., Oh, S., Oh, H. K., Lee, K. M., Cho, J. H., ... &amp; Oh, M. H · Journal of Stomatology, Oral and Maxillofacial Surgery, 123(6), e940-e947</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2022"><span class="year">2022</span><div><h3><a href="https://doi.org/10.1038/s41598-022-13636-w">Neural network-based clustering model of ischemic stroke patients with a maximally distinct distribution of 1-year vascular outcomes</a></h3><p>Kim, J. T., Kim, N. R., Choi, S. H., Oh, S., Park, M. S., Lee, S. H., ... &amp; Kim, M. S · Scientific Reports, 12(1), 9420</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2022"><span class="year">2022</span><div><h3><a href="https://doi.org/10.2319/072221-579.1">Association of the three-dimensional skeletal variables with self-recognition of facial asymmetry in skeletal Class III patients</a></h3><p>Lim, S. W., Jeon, J. B., Moon, R. J., Oh, S., Park, A., Oh, M. H., ... &amp; Cho, J. H · The Angle Orthodontist, 92(4), 512-520</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2022"><span class="year">2022</span><div><h3><a href="https://doi.org/10.5392/JKCA.2022.22.04.433">LSTM 을 활용한 한국 여성의 가족가치관과 우울의 군집분석: 여성가족패널 2007-2018 년 자료를 중심으로</a></h3><p>오영은, 추주희, &amp; 오승원 · 한국콘텐츠학회논문지, 22(4), 433-444</p></div><span class="tag">Healthcare</span></article>
+<article data-field="health" data-year="2021"><span class="year">2021</span><div><h3><a href="https://doi.org/10.1109/ACCESS.2021.3115486">PET-Based Deep-Learning Model for Predicting Prognosis of Patients with Non-Small Cell Lung Cancer</a></h3><p>Oh, S., Im, J., Kang, S. R., Oh, I. J., &amp; Kim, M. S · IEEE Access, 9, 138753-138761</p></div><span class="tag">Healthcare</span></article>
+<article data-field="env" data-year="2021"><span class="year">2021</span><div><h3><a href="https://doi.org/10.7235/HORT.20210050">Potential Effects of Temperature Differences on the Soluble Sugar Content in Pear Fruit during the Growing Seasons of 2018 and 2019</a></h3><p>Cho, J. H., Yang, U., Wi, S. G., Lee, B. R., Oh, S., Kim, M. S., &amp; Lee, S. H · Horticultural Science and Technology, 39(5), 560-571</p></div><span class="tag">Environment</span></article>
+<article data-field="etc" data-year="2021"><span class="year">2021</span><div><h3><a href="https://doi.org/10.1109/ACCESS.2021.3067677">Classification of germination images of pear pollen using random forest and convolution neural network models</a></h3><p>Yang, U., Oh, S., Wi, S. G., Lee, B. R., Lee, S. H., &amp; Kim, M. S · IEEE Access, 9, 45993-45999</p></div><span class="tag">ETC</span></article>
+<article data-field="etc" data-year="2020"><span class="year">2020</span><div><h3><a href="https://doi.org/10.21321/jfr.24.4.3">토픽모델링으로 본 한국 가족연구 동향 분석: 2000 년대 이후 국내 학술지를 중심으로</a></h3><p>추주희, &amp; 오승원 · 한국가족관계학회지, 24(4), 3-23</p></div><span class="tag">ETC</span></article>
+<article data-field="etc" data-year="2020"><span class="year">2020</span><div><h3><a href="https://doi.org/10.7465/jkdi.2020.31.4.579">토픽 모델을 이용한 경기변동 토픽지수 개발 및 KOSPI200 지수에 대한 토픽지수 회귀모형</a></h3><p>고광이, 오승원, &amp; 백장선 · 한국데이터정보과학회지, 31(4), 579-594</p></div><span class="tag">ETC</span></article>
+<article data-field="etc" data-year="2020"><span class="year">2020</span><div><h3><a href="https://doi.org/10.37727/jkdas.2020.22.6.2325">Prophet 모형을 이용한 마늘 가격의 장기 예측 및 트렌드 분석</a></h3><p>오승원, 임남희, 이상현, &amp; 김민수 · Journal of The Korean Data Analysis Society, 22(6), 2325-2336</p></div><span class="tag">ETC</span></article>
+<article data-field="env" data-year="2020"><span class="year">2020</span><div><h3><a href="https://doi.org/10.1016/j.agrformet.2019.107795">Co-elevated CO₂ and temperature and changed water availability do not change litter quantity and quality of pine and oak</a></h3><p>Park, H.-J., Lim, S.-S., Yang, H. I., Lee, K.-S., Park, S.-I., Kwak, J.-H., Kim, H.-Y., Oh, S.-W., &amp; Choi, W.-J. · Agricultural and Forest Meteorology, 280, 107795</p></div><span class="tag">Environment</span></article>
+<article data-field="etc" data-year="2019"><span class="year">2019</span><div><h3><a href="https://doi.org/10.7235/HORT.20190043">Evaluation of pear pollen germination through colorimetric and cytometric analyses</a></h3><p>Yang, U., Wi, S. G., Kim, H., Moon, J. H., Oh, S., Kim, M. S., &amp; Lee, S. H · Horticultural Science and Technology, 37(4), 427-436</p></div><span class="tag">ETC</span></article></div></section>
 
 <div class="tint"><div class="wrap section dual">
 <section id="teaching"><p class="kicker">TEACHING</p><h2>Teaching</h2><ul class="simple" id="course-list"><li>Probability and Statistics</li><li>Digital Signal Processing</li></ul><p data-copy="teaching_description">Courses connect mathematical concepts with real data and hands-on coding.</p></section>
@@ -64,10 +105,9 @@ let activeFilter = 'all';
 function applyFilter(announce = false) {
   const entries = [...pubs.querySelectorAll('article')];
   entries.forEach(p => p.hidden = activeFilter !== 'all' && p.dataset.field !== activeFilter);
-  if (announce) {
-    const n=entries.filter(p => !p.hidden).length;
-    document.querySelector('#filter-status').textContent = `Showing ${n} ${n === 1 ? 'publication' : 'publications'}`;
-  }
+  const n=entries.filter(p => !p.hidden).length;
+  document.querySelector('#filter-status').textContent = `${n} ${n === 1 ? 'publication' : 'publications'}`;
+  if (announce) pubs.scrollTop=0;
 }
 filters.hidden = false;
 buttons.forEach(button => button.addEventListener('click', () => {
@@ -111,11 +151,13 @@ function applyWebsiteContent(csv) {
   const [headers, ...rows] = parseCsv(csv.replace(/^\uFEFF/, ''));
   const expected = ['Section','Key','Text','Detail','URL','Year','Category'];
   if (!headers || expected.some((h,i)=>h!==headers[i]) || rows.length < 1) return;
-  const tags = { health:'Healthcare', env:'Marine & Environment', public:'Public Health' };
+  const tags = { health:'Healthcare', env:'Environment', etc:'ETC' };
+  const usePublicationCatalog = rows.some(r => r[0] === 'Settings' && r[1] === 'publications_v2' && r[2] === 'yes');
   const copies = new Map([...document.querySelectorAll('[data-copy]')].map(n=>[n.dataset.copy,n]));
   const publications=[], courses=[], news=[];
   for (const row of rows.slice(0,500)) {
-    const [section,key,text,detail,rawUrl,year,category] = Array.from({length:7},(_,i)=>(row[i]||'').trim());
+    const [section,key,text,detail,rawUrl,year,rawCategory] = Array.from({length:7},(_,i)=>(row[i]||'').trim());
+    const category = rawCategory === 'public' ? 'health' : rawCategory.toLowerCase();
     if (!text) continue;
     if (copies.has(key)) copies.get(key).textContent = text;
     const url = httpsUrl(rawUrl);
@@ -124,7 +166,7 @@ function applyWebsiteContent(csv) {
       if(url) a.href=url;
       const h=element('h3'); h.append(a);
       const label=element('div'); label.append(h,element('p',detail));
-      const item=element('article'); item.dataset.field=category;
+      const item=element('article'); item.dataset.field=category; item.dataset.year=year;
       item.append(element('span',year,'year'),label,element('span',tags[category],'tag'));
       publications.push(item);
     } else if (section === 'Courses') {
@@ -136,11 +178,15 @@ function applyWebsiteContent(csv) {
       news.push(li);
     }
   }
-  if(publications.length) pubs.replaceChildren(...publications);
+  if (usePublicationCatalog) {
+    publications.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
+    pubs.replaceChildren(...publications);
+  }
   if(courses.length) document.querySelector('#course-list').replaceChildren(...courses);
   if(news.length) document.querySelector('#news-list').replaceChildren(...news);
   applyFilter();
   document.documentElement.dataset.contentSource = 'google-sheets';
+  if (usePublicationCatalog) document.documentElement.dataset.publicationSource = 'google-sheets';
 }
 async function loadWebsiteContent(url) {
   const address = httpsUrl(url);
