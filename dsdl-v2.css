@@ -54,7 +54,7 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline;text-dec
 .roster article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
 .roster article:last-child{border-bottom:1px solid var(--line)}
 .roster h4{margin:0;font-size:1.05rem;font-weight:700;line-height:1.45}
-.roster .name-ko:not(:first-child){color:var(--muted);font-size:.89em;margin-inline-start:.55em;font-weight:550}
+.roster .name-ko:not(:first-child),.roster .name-en:not(:first-child){color:var(--muted);font-size:.89em;margin-inline-start:.55em;font-weight:550}
 .roster p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
 .roster .student-area{margin-top:8px}
 @media(max-width:420px){.hero h1{font-size:clamp(1.8rem,8vw,2.35rem)}}

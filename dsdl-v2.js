@@ -166,10 +166,14 @@ function applyWebsiteContent(csv) {
       for (const student of members) {
         const article = element('article');
         const heading = element('h4');
-        if (student.english) heading.append(element('span',student.english));
         const korean = element('span',student.korean,'name-ko');
         korean.lang = 'ko';
         heading.append(korean);
+        if (student.english) {
+          const english = element('span',student.english,'name-en');
+          english.lang = 'en';
+          heading.append(document.createTextNode(' '),english);
+        }
         article.append(heading,element('p',role));
         if (student.area) {
           const area = element('p',null,'student-area');
