@@ -5,13 +5,20 @@
 <style>
 #selected-publications { scroll-margin-top: 6rem; }
 #selected-publications .selected-list { display: grid; gap: .65rem; }
-#selected-publications article { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .4rem 1rem; align-items: start; padding: .9rem 1.1rem; border: 1px solid #dbe6ee; border-radius: .7rem; background: #f7fafc; }
+#selected-publications article { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .75rem; align-items: start; padding: 1rem 1.1rem; border: 1px solid #dbe6ee; border-radius: .7rem; background: #f7fafc; }
+#selected-publications .selected-icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .55rem; background: #e4eff9; color: #214e76; }
+#selected-publications .selected-ocean { background: #e0f2f2; color: #135c63; }
+#selected-publications .selected-public { background: #ecebf8; color: #514281; }
+#selected-publications .selected-icon svg { width: 1.45rem; height: 1.45rem; }
+#selected-publications .selected-body { min-width: 0; overflow-wrap: anywhere; }
+#selected-publications .selected-keywords { font-size: .83rem; color: #405c73; }
+#selected-publications .selected-keyword-label { font-weight: 650; margin-right: .3rem; }
 #selected-publications h3,#selected-publications article p { margin: 0; }
 #selected-publications article p,#selected-publications .selected-note { margin-top: .35rem; }
-#selected-publications .selected-label { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+#selected-publications .selected-label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; margin-bottom: .28rem; }
 #selected-publications .selected-label .tag { background: #e4eff9; color: #003153; }
 #selected-publications .selected-note,#selected-publications .selected-rank-info,#selected-publications .selected-year { font-size: .8rem; color: #46586a; }
-@media (max-width: 680px) { #selected-publications article { grid-template-columns: minmax(0,1fr); } #selected-publications .selected-label { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+@media (max-width: 680px) { #selected-publications article { grid-template-columns: 2rem minmax(0,1fr); padding: .8rem; gap: .6rem; } #selected-publications .selected-icon { width: 2rem; height: 2rem; } }
 </style>
 </head>
 <body>
@@ -21,11 +28,26 @@
 <div class="page-head"><div class="wrap"><h1>Publications</h1><p>Browse international journal articles by research area, or choose KCI for domestic journals. Patent records are listed below.</p></div></div><section class="wrap section" id="selected-publications" aria-labelledby="selected-heading">
 <div class="section-head"><h2 id="selected-heading">Selected Publications</h2></div>
 <div class="selected-list">
-<article data-selected-doi="10.1109/tsmc.2026.3661918" data-year="2026"><div><small class="selected-year">2026</small><h3><a href="https://doi.org/10.1109/TSMC.2026.3661918">Pre-Estimation System of Falling Asleep Process Using Distribution-Based Deep Learning Model with Polysomnography</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Transactions on Systems, Man and Cybernetics: Systems. 56(6), 3895-3906</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
-<article data-selected-doi="10.1007/s00477-026-03197-z" data-year="2026"><div><small class="selected-year">2026</small><h3><a href="https://doi.org/10.1007/s00477-026-03197-z">STUMP-Net: a spatiotemporal uncertainty-aware mixture probabilistic network for long-term SST forecasting on the Korean Peninsula</a></h3><p>Oh, S., Kwak, M. T., &amp; Ceong, H. T · Stochastic Environmental Research and Risk Assessment, 40(4), 71</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
-<article data-selected-doi="10.1016/j.jiph.2026.103357" data-year="2026"><div><small class="selected-year">2026</small><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p>Oh, S., Heo, Y., Kim, Y. C., Im, S., &amp; Kim, D. S · Journal of Infection and Public Health, 19, 103357</p></div><div class="selected-label"><span class="tag">JCR Q1</span> <small class="selected-rank-info">2025 · Infectious Diseases</small></div></article>
-<article data-selected-doi="10.1109/jbhi.2024.3386885" data-year="2024"><div><small class="selected-year">2024</small><h3><a href="https://doi.org/10.1109/JBHI.2024.3386885">MEDi-SOL: Multi Ensemble Distribution Model for Estimating Sleep Onset Latency</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Journal of Biomedical and Health Informatics</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
-<article data-selected-doi="10.1109/tnsre.2024.3396169" data-year="2024"><div><small class="selected-year">2024</small><h3><a href="https://doi.org/10.1109/TNSRE.2024.3396169">Association Between Sleep Quality and Deep Learning-Based Sleep Onset Latency Distribution Using an Electroencephalogram</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Transactions on Neural Systems and Rehabilitation Engineering</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
+<article data-selected-doi="10.1109/tsmc.2026.3661918" data-year="2026">
+<div class="selected-icon selected-sleep" role="img" aria-label="Biosignals &amp; Healthcare" title="Biosignals &amp; Healthcare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></div>
+<div class="selected-body"><div class="selected-label"><small class="selected-year">2026</small><span class="tag">Top Journal</span></div><h3><a href="https://doi.org/10.1109/TSMC.2026.3661918">Pre-Estimation System of Falling Asleep Process Using Distribution-Based Deep Learning Model with Polysomnography</a></h3><p class="selected-summary" data-copy="selected_tsmc_summary">Uses multiple overnight sleep signals to estimate how likely a person is to fall asleep at different times.</p><p class="selected-keywords"><span class="selected-keyword-label">Keywords</span> <span data-copy="selected_tsmc_keywords">Sleep onset · Polysomnography · Probabilistic prediction</span></p></div>
+</article>
+<article data-selected-doi="10.1007/s00477-026-03197-z" data-year="2026">
+<div class="selected-icon selected-ocean" role="img" aria-label="Marine &amp; Environmental Forecasting" title="Marine &amp; Environmental Forecasting"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 4.5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 4.5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 4.5 2"/></svg></div>
+<div class="selected-body"><div class="selected-label"><small class="selected-year">2026</small><span class="tag">Top Journal</span></div><h3><a href="https://doi.org/10.1007/s00477-026-03197-z">STUMP-Net: a spatiotemporal uncertainty-aware mixture probabilistic network for long-term SST forecasting on the Korean Peninsula</a></h3><p class="selected-summary" data-copy="selected_serra_summary">Forecasts sea surface temperature around the Korean Peninsula and quantifies uncertainty over longer lead times.</p><p class="selected-keywords"><span class="selected-keyword-label">Keywords</span> <span data-copy="selected_serra_keywords">Sea surface temperature · Spatiotemporal forecasting · Predictive uncertainty</span></p></div>
+</article>
+<article data-selected-doi="10.1016/j.jiph.2026.103357" data-year="2026">
+<div class="selected-icon selected-public" role="img" aria-label="Public Health Data Science" title="Public Health Data Science"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></div>
+<div class="selected-body"><div class="selected-label"><small class="selected-year">2026</small><span class="tag">JCR Q1</span> <small class="selected-rank-info">2025 · Infectious Diseases</small></div><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p class="selected-summary" data-copy="selected_jiph_summary">Forecasts bacterial gastroenteritis case counts to support national and regional surveillance in South Korea.</p><p class="selected-keywords"><span class="selected-keyword-label">Keywords</span> <span data-copy="selected_jiph_keywords">Bacterial gastroenteritis · Public health surveillance · Spatiotemporal forecasting</span></p></div>
+</article>
+<article data-selected-doi="10.1109/jbhi.2024.3386885" data-year="2024">
+<div class="selected-icon selected-sleep" role="img" aria-label="Biosignals &amp; Healthcare" title="Biosignals &amp; Healthcare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></div>
+<div class="selected-body"><div class="selected-label"><small class="selected-year">2024</small><span class="tag">Top Journal</span></div><h3><a href="https://doi.org/10.1109/JBHI.2024.3386885">MEDi-SOL: Multi Ensemble Distribution Model for Estimating Sleep Onset Latency</a></h3><p class="selected-summary" data-copy="selected_jbhi_summary">Combines multiple models to estimate a range of likely times to fall asleep from sleep recordings.</p><p class="selected-keywords"><span class="selected-keyword-label">Keywords</span> <span data-copy="selected_jbhi_keywords">Sleep onset latency · Ensemble learning · Polysomnography</span></p></div>
+</article>
+<article data-selected-doi="10.1109/tnsre.2024.3396169" data-year="2024">
+<div class="selected-icon selected-sleep" role="img" aria-label="Biosignals &amp; Healthcare" title="Biosignals &amp; Healthcare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></div>
+<div class="selected-body"><div class="selected-label"><small class="selected-year">2024</small><span class="tag">Top Journal</span></div><h3><a href="https://doi.org/10.1109/TNSRE.2024.3396169">Association Between Sleep Quality and Deep Learning-Based Sleep Onset Latency Distribution Using an Electroencephalogram</a></h3><p class="selected-summary" data-copy="selected_tnsre_summary">Uses 30 seconds of EEG to estimate time to fall asleep and examines how those estimates relate to sleep quality.</p><p class="selected-keywords"><span class="selected-keyword-label">Keywords</span> <span data-copy="selected_tnsre_keywords">EEG · Sleep onset latency · Sleep quality</span></p></div>
+</article>
 </div>
 <p class="selected-note">Top Journal is a DSDL Lab designation. JCR Q1 refers to the journal's category ranking.</p>
 </section>
@@ -78,8 +100,6 @@
         card.dataset.year = source.dataset.year;
         card.querySelector('.selected-year').textContent = source.dataset.year;
       }
-      const detail = source.querySelector('p');
-      if (detail) card.querySelector('p').textContent = detail.textContent;
     }
     const list = document.querySelector('.selected-list');
     const current = [...list.children];
