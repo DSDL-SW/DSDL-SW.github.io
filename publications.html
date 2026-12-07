@@ -2,12 +2,34 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://dsdl-sw.github.io/publications.html"><meta name="description" content="Journal publications from DSDL Lab in healthcare, environmental forecasting, and more."><title>Publications | DSDL Lab</title>
 <link rel="stylesheet" href="/dsdl-v2.css?v=3">
 <script src="/dsdl-v2.js?v=4" defer></script>
+<style>
+#selected-publications { scroll-margin-top: 6rem; }
+#selected-publications .selected-list { display: grid; gap: .65rem; }
+#selected-publications article { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .4rem 1rem; align-items: start; padding: .9rem 1.1rem; border: 1px solid #dbe6ee; border-radius: .7rem; background: #f7fafc; }
+#selected-publications h3,#selected-publications article p { margin: 0; }
+#selected-publications article p,#selected-publications .selected-note { margin-top: .35rem; }
+#selected-publications .selected-label { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+#selected-publications .selected-label .tag { background: #e4eff9; color: #003153; }
+#selected-publications .selected-note,#selected-publications .selected-rank-info { font-size: .8rem; color: #46586a; }
+@media (max-width: 680px) { #selected-publications article { grid-template-columns: minmax(0,1fr); } #selected-publications .selected-label { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="wrap bar"><a class="brand" href="/"><span class="logo" aria-hidden="true"><img src="/static/logo_01.png" width="1024" height="1024" alt=""></span><span>DSDL Lab<small>DATA SCIENCE WITH DEEP LEARNING</small></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/people.html">People</a><a href="/publications.html" aria-current="page">Publications</a><a href="/news.html">News</a><a class="nav-join" href="/#join">Join Us</a></nav></div></header>
 <main id="main">
-<div class="page-head"><div class="wrap"><h1>Publications</h1><p>Browse international journal articles by research area, or choose KCI for domestic journals. Patent records are listed below.</p></div></div><section class="wrap section" id="publications">
+<div class="page-head"><div class="wrap"><h1>Publications</h1><p>Browse international journal articles by research area, or choose KCI for domestic journals. Patent records are listed below.</p></div></div><section class="wrap section" id="selected-publications" aria-labelledby="selected-heading">
+<div class="section-head"><h2 id="selected-heading">Selected Publications</h2></div>
+<div class="selected-list">
+<article data-selected-doi="10.1109/jbhi.2024.3386885"><div><h3><a href="https://doi.org/10.1109/JBHI.2024.3386885">MEDi-SOL: Multi Ensemble Distribution Model for Estimating Sleep Onset Latency</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Journal of Biomedical and Health Informatics</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
+<article data-selected-doi="10.1109/tnsre.2024.3396169"><div><h3><a href="https://doi.org/10.1109/TNSRE.2024.3396169">Association Between Sleep Quality and Deep Learning-Based Sleep Onset Latency Distribution Using an Electroencephalogram</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Transactions on Neural Systems and Rehabilitation Engineering</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
+<article data-selected-doi="10.1109/tsmc.2026.3661918"><div><h3><a href="https://doi.org/10.1109/TSMC.2026.3661918">Pre-Estimation System of Falling Asleep Process Using Distribution-Based Deep Learning Model with Polysomnography</a></h3><p>Oh, S., Kweon, Y. S., Shin, G. H., &amp; Lee, S. W · IEEE Transactions on Systems, Man and Cybernetics: Systems. 56(6), 3895-3906</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
+<article data-selected-doi="10.1007/s00477-026-03197-z"><div><h3><a href="https://doi.org/10.1007/s00477-026-03197-z">STUMP-Net: a spatiotemporal uncertainty-aware mixture probabilistic network for long-term SST forecasting on the Korean Peninsula</a></h3><p>Oh, S., Kwak, M. T., &amp; Ceong, H. T · Stochastic Environmental Research and Risk Assessment, 40(4), 71</p></div><div class="selected-label"><span class="tag">Top Journal</span></div></article>
+<article data-selected-doi="10.1016/j.jiph.2026.103357"><div><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p>Oh, S., Heo, Y., Kim, Y. C., Im, S., &amp; Kim, D. S · Journal of Infection and Public Health, 19, 103357</p></div><div class="selected-label"><span class="tag">JCR Q1</span> <small class="selected-rank-info">2025 · Infectious Diseases</small></div></article>
+</div>
+<p class="selected-note">Top Journal is a DSDL Lab designation. JCR Q1 refers to the journal's category ranking.</p>
+</section>
+<section class="wrap section" id="publications">
 <div class="filters" aria-label="Filter publications by research area or journal group" hidden><button type="button" data-filter="all" aria-label="All" title="All international journal articles" aria-pressed="true">All</button><button type="button" data-filter="health" aria-pressed="false">Healthcare</button><button type="button" data-filter="env" aria-pressed="false">Environment</button><button type="button" data-filter="etc" aria-pressed="false">ETC</button><button type="button" data-filter="kci" aria-pressed="false">KCI</button></div>
 <p class="pub-count" id="filter-status" aria-live="polite">15 publications</p>
 <div id="pubs" class="pub-list" role="region" aria-label="Publication results" tabindex="0"><article data-field="health" data-year="2026"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.jiph.2026.103357">A nationwide spatiotemporal forecasting model for bacterial gastroenteritis surveillance in South Korea</a></h3><p>Oh, S., Heo, Y., Kim, Y. C., Im, S., &amp; Kim, D. S · Journal of Infection and Public Health, 19, 103357</p></div><span class="tag">Healthcare</span></article>
@@ -40,6 +62,24 @@
 </div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>DSDL Lab</strong><br>Department of Artificial Intelligence · Cheonan Campus<address><span lang="ko" data-copy="address_ko">충청남도 천안시 서북구 천안대로 1223-24 1공학관 108호</span><span lang="en" data-copy="address_en">Room 108, Engineering Building 1, 1223-24 Cheonan-daero, Seobuk-gu, Cheonan-si, Chungcheongnam-do, Republic of Korea</span></address></div><a href="/archive.html">Previous Website &amp; Full Publication List</a></div></footer>
+<script>
+(() => {
+  const catalog = document.querySelector('#pubs');
+  const cards = document.querySelectorAll('[data-selected-doi]');
+  const sync = () => {
+    const entries = new Map([...catalog.querySelectorAll('h3 a[href]')]
+      .map(link => [link.href.toLowerCase(), link]));
+    for (const card of cards) {
+      const link = entries.get('https://doi.org/' + card.dataset.selectedDoi);
+      if (!link) continue;
+      card.querySelector('h3 a').textContent = link.textContent;
+      const detail = link.closest('article').querySelector('p');
+      if (detail) card.querySelector('p').textContent = detail.textContent;
+    }
+  };
+  sync();
+  new MutationObserver(sync).observe(catalog, {childList: true});
+})();
+</script>
 </body>
 </html>
-
